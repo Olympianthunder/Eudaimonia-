@@ -11,15 +11,6 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install deps
-        run: |
-          python -m pip install --upgrade pip
-          pip install fastapi uvicorn pytest pyyaml
+        run: python -m pip install -r requirements.txt
       - name: Run pytest
-        run: pytest -q
-      - name: Run golden evals
-        run: python evals/core/run_evals.py > eval_out.jsonl || true
-      - name: Upload eval artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: evals
-          path: eval_out.jsonl
+        run: python -m pytest -q
